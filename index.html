@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панспермия — дело о космическом происхождении жизни</title>
+<style>
+  :root{
+    --bg:#05070f;
+    --card:#0d1424;
+    --card2:#111a2e;
+    --text:#eaf0ff;
+    --muted:#9aa8c7;
+    --accent:#ffb347;
+    --accent2:#6ee7ff;
+    --ok:#57d68d;
+    --bad:#ff6b6b;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 20% 10%, #1b2a4a 0, transparent 35%),
+      radial-gradient(circle at 80% 30%, #2a1b3d 0, transparent 30%),
+      radial-gradient(circle at 50% 100%, #0a1a2a 0, transparent 40%),
+      var(--bg);
+    line-height:1.55;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 85%, #fff, transparent);
+    opacity:.35;
+  }
+  header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    backdrop-filter: blur(12px);
+    background:rgba(5,7,15,.75);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1100px;
+    margin:0 auto;
+    padding:12px 20px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  nav b{letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    margin-left:14px;
+  }
+  nav a:hover{color:var(--text)}
+  main{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h1,h2,h3{line-height:1.15;margin:0 0 14px}
+  h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em}
+  h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
+  h3{font-size:20px}
+  p{color:var(--muted);max-width:760px}
+  .hero{
+    padding:80px 0 60px;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1 span{color:var(--accent)}
+  .hero .lead{font-size:18px;color:#c9d4ee}
+  .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn{
+    display:inline-block;
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:650;
+    border:1px solid var(--line);
+    color:var(--text);
+    background:var(--card);
+    cursor:pointer;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg, var(--accent), #ff7a45);
+    color:#1a0e00;
+    border:none;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .panel{
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px;
+  }
+  .vote-box .counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .vote-btn{
+    flex:1 1 90px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#0a1020;
+    color:var(--text);
+    cursor:pointer;
+    font-weight:600;
+  }
+  .vote-btn:hover{border-color:var(--accent2)}
+  .vote-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:14px}
+  .vote-results div{background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:12px;
+    padding:4px 8px;
+    border-radius:999px;
+    background:rgba(110,231,255,.12);
+    color:var(--accent2);
+    margin-bottom:10px;
+  }
+  .tag.warn{background:rgba(255,179,71,.14);color:var(--accent)}
+  .tag.ok{background:rgba(87,214,141,.14);color:var(--ok)}
+  .tag.bad{background:rgba(255,107,107,.14);color:var(--bad)}
+  .timeline{display:grid;gap:10px}
+  .timeline div{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:12px;
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#0a1020;
+  }
+  .timeline b{color:var(--accent)}
+  details{
+    background:#0a1020;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:10px;
+  }
+  summary{cursor:pointer;font-weight:650}
+  details p{margin:10px 0 0}
+  .quiz label{
+    display:block;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin:8px 0;
+    background:#0a1020;
+    cursor:pointer;
+  }
+  .quiz input{margin-right:8px}
+  #quizResult{font-weight:700;margin-top:12px}
+  footer{padding:30px 0;color:var(--muted);font-size:14px}
+  @media(max-width:800px){
+    .hero{grid-template-columns:1fr}
+    .g3,.g2{grid-template-columns:1fr}
+    .timeline div{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <b>Панспермия</b>
+    <div>
+      <a href="#what">Что это</a>
+      <a href="#types">Виды</a>
+      <a href="#evidence">Улики</a>
+      <a href="#check">Проверка</a>
+      <a href="#quiz">Квиз</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Мы <span>марсиане</span>, которые об этом ещё не знают?</h1>
+      <p class="lead">Разбираем дело о панспермии: могла ли жизнь прилететь на Землю с метеоритами, кометами или космической пылью.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#evidence">Начать расследование</a>
+        <a class="btn" href="#quiz">Проверить себя</a>
+      </div>
+    </div>
+
+    <div class="panel vote-box">
+      <h3>Голосование до начала</h3>
+      <p>Верите ли вы, что жизнь на Земле могла прилететь из космоса?</p>
+      <div class="counts">
+        <button class="vote-btn" data-vote="yes">Верю</button>
+        <button class="vote-btn" data-vote="maybe">Сомневаюсь</button>
+        <button class="vote-btn" data-vote="no">Нет</button>
+      </div>
+      <div class="vote-results">
+        <div>Верю: <b id="cYes">0</b></div>
+        <div>Сомневаюсь: <b id="cMaybe">0</b></div>
+        <div>Нет: <b id="cNo">0</b></div>
+      </div>
+      <p style="font-size:13px;margin-top:10px">Голоса сохраняются в вашем браузере. Это демо-опрос для аудитории.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2>Что такое панспермия?</h2>
+    <p>Панспермия — гипотеза о переносе жизни или её «зародышей» между планетами и звёздными системами с метеоритами, кометами и пылью. Важно: это версия не о возникновении первой клетки, а о её путешествии.</p>
+    <div class="timeline">
+      <div><b>V век до н.э.</b><span>Анаксагор — «семена жизни» во Вселенной.</span></div>
+      <div><b>1865–1871</b><span>Рихтер, Гельмгольц, Кельвин — «метеоритная гипотеза».</span></div>
+      <div><b>1903</b><span>Аррениус — споры движутся давлением света.</span></div>
+      <div><b>1973</b><span>Крик и Оргел — направленная панспермия.</span></div>
+      <div><b>1970–80-е</b><span>Хойл и Викрамасингхе — жизнь в кометах.</span></div>
+    </div>
+  </section>
+
+  <section id="types">
+    <h2>Четыре канала доставки</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag bad">спорно</span>
+        <h3>Радиопанспермия</h3>
+        <p>Споры летят под давлением излучения. Проблема: жёсткий УФ убивает незащищённую клетку.</p>
+      </div>
+      <div class="card">
+        <span class="tag ok">самый правдоподобный</span>
+        <h3>Литопанспермия</h3>
+        <p>Микробы внутри камня. Камень работает как скафандр. Три этапа: выброс ударом → полёт → вход в атмосферу и посадка.</p>
+      </div>
+      <div class="card">
+        <span class="tag warn">мысленный эксперимент</span>
+        <h3>Направленная</h3>
+        <p>Сознательная «засевка» цивилизацией. Крик и Оргел. Не проверяемо.</p>
+      </div>
+      <div class="card">
+        <span class="tag ok">почти факт</span>
+        <h3>Псевдопанспермия</h3>
+        <p>Переносится не жизнь, а органика: аминокислоты, сахара. Это уже почти факт, а не гипотеза.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <h2>Три главные улики</h2>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">камень-путешественник</span>
+        <h3>ALH84001</h3>
+        <p>Найден в Антарктиде в 1984. В 1996 NASA заявила о возможных «нанофоссилиях». Сегодня структуры объясняют абиотически. Но камень местами не нагревался выше ~40 °C.</p>
+        <details>
+          <summary>Почему это важно</summary>
+          <p>Если камень не перегрелся, микроб теоретически мог уцелеть. Перенос Марс → Земля вероятнее обратного: у Марса меньше гравитация и тоньше атмосфера.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <span class="tag ok">эксперимент</span>
+        <h3>Tanpopo и FOTON-M3</h3>
+        <p>На МКС проверяли, кто выживет в открытом космосе. Выживали споры Bacillus, лишайники, тихоходки. Агрегаты Deinococcus radiodurans толщиной ≥ 0,5 мм выжили после 3 лет в космосе.</p>
+        <details>
+          <summary>Вывод простыми словами</summary>
+          <p>Космос убивает, но не всё и не сразу. Если у микроба есть «броня» — камень или плотный комок — шанс появляется.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <span class="tag">стройматериалы</span>
+        <h3>67P, Мурчисон, Рюгу</h3>
+        <p>Комета 67P: глицин и фосфор. Мурчисон: более 90 аминокислот, включая «неземные». Рюгу и Бенну: аминокислоты, нуклеоснования, сахара.</p>
+        <details>
+          <summary>Что это значит</summary>
+          <p>Космос сам варит органику. Вопрос уже не «есть ли кирпичи?», а «кто собрал из них дом?»</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2>Как проверить гипотезу?</h2>
+    <div class="grid g3">
+      <div class="card"><h3>MMX</h3><p>JAXA: возврат грунта с Фобоса. Там может лежать марсианское вещество, выбитое ударами.</p></div>
+      <div class="card"><h3>Mars Sample Return</h3><p>Поиск биосигнатур на Марсе и возврат образцов.</p></div>
+      <div class="card"><h3>Europa Clipper</h3><p>Прибытие около 2030: поиск биосигнатур на спутниках газовых гигантов.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Квиз: проверьте себя</h2>
+    <div class="panel quiz">
+      <div>
+        <h3>1. Что переносится при псевдопанспермии?</h3>
+        <label><input type="radio" name="q1" value="a"> Живые клетки</label>
+        <label><input type="radio" name="q1" value="b"> Органика: аминокислоты, сахара</label>
+        <label><input type="radio" name="q1" value="c"> Только вирусы</label>
+      </div>
+      <div>
+        <h3>2. Какой перенос уже доказан?</h3>
+        <label><input type="radio" name="q2" value="a"> Обмен камнями между Марсом и Землёй</label>
+        <label><input type="radio" name="q2" value="b"> Прямой перенос жизни между звёздами</label>
+        <label><input type="radio" name="q2" value="c"> Направленная панспермия</label>
+      </div>
+      <div>
+        <h3>3. Что показал эксперимент Tanpopo?</h3>
+        <label><input type="radio" name="q3" value="a"> В космосе нет органики</label>
+        <label><input type="radio" name="q3" value="b"> Некоторые микробы выживают в открытом космосе</label>
+        <label><input type="radio" name="q3" value="c"> Жизнь точно прилетела с Марса</label>
+      </div>
+      <button class="btn primary" id="quizBtn" type="button">Проверить</button>
+      <div id="quizResult"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Вывод</h2>
+    <p>Панспермия — гипотеза о распространении жизни, а не о её возникновении. Межпланетная литопанспермия правдоподобна: перенос камней доказан, выживание микробов в космосе показано. Межзвёздная панспермия почти невероятна из-за времён полёта и радиации. Прямых доказательств занесения жизни на Землю пока нет.</p>
+    <p><b>«Возможно, мы не просто живём на Земле — мы марсиане, которые об этом ещё не знают».</b></p>
+  </section>
+
+  <footer>
+    Сайт-компаньон к презентации «Панспермия». Демо-опрос и квиз работают локально в браузере.
+  </footer>
+</main>
+
+<script>
+  // Голосование
+  const voteKey = "panspermia_votes_v1";
+  const defaultVotes = { yes: 0, maybe: 0, no: 0 };
+  let votes = JSON.parse(localStorage.getItem(voteKey) || "null") || { ...defaultVotes };
+
+  function renderVotes() {
+    document.getElementById("cYes").textContent = votes.yes;
+    document.getElementById("cMaybe").textContent = votes.maybe;
+    document.getElementById("cNo").textContent = votes.no;
+  }
+
+  document.querySelectorAll(".vote-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = btn.dataset.vote;
+      votes[v] = (votes[v] || 0) + 1;
+      localStorage.setItem(voteKey, JSON.stringify(votes));
+      renderVotes();
+    });
+  });
+  renderVotes();
+
+  // Квиз
+  const answers = { q1: "b", q2: "a", q3: "b" };
+  document.getElementById("quizBtn").addEventListener("click", () => {
+    let score = 0;
+    for (const q in answers) {
+      const checked = document.querySelector(`input[name="${q}"]:checked`);
+      if (checked && checked.value === answers[q]) score++;
+    }
+    const result = document.getElementById("quizResult");
+    if (score === 3) result.textContent = "3 из 3 — вы готовы вести расследование сами.";
+    else if (score === 2) result.textContent = "2 из 3 — почти! Перечитайте карточки улик.";
+    else result.textContent = "Меньше 2 — вернитесь к разделу «Улики» и попробуйте ещё раз.";
+    result.style.color = score === 3 ? "var(--ok)" : score === 2 ? "var(--accent)" : "var(--bad)";
+  });
+</script>
+</body>
+</html>
